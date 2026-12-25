@@ -15,16 +15,16 @@ Every release ships with reproducible benchmark ledgers run via [`hadrian-labs/e
 | Model Release | Format & Precision | Size | Best Hardware | Headline Verified Results |
 | :--- | :--- | ---: | :--- | :--- |
 | [**Qwen4-35B-A3B-Single-GPU-Aether**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether) *(New)* | `.aether` (`STQ-PAIR1 v8` Trellis, `3.102 bpw`) | **`27.38 GiB`** (`11.78 GiB` exp.) | **1x 16 GB Blackwell** *(RTX 5060 Ti / 5070 Ti / 5080)* | **`100%` VRAM (`0.0 GiB` spill)**, embedded BF16 vision (`--vision dynamic`), `--spec 12`, `187-291 tok/s` (`434` HumanEval), **`83.4%` strict IFEval** & **`83.1%` MMLU-Pro** (`thinking=on`), **`45/45` NIAH to `134K`** |
-| [**Qwen4-35B-A3B-Aether**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) | `.aether` (Mixed `NVFP4 + MXFP8`, `~4.2 bpw`) | `32.81 GiB` (`17.93 GiB` exp.) | **1x 32 GB (`RTX 5090`) or 2x 16 GB Peer** | **`84.20%` MATH-500** (`+3.00 pp` vs. NVFP4, `p=0.040`), `0.0429` OOD KLD (`-6.9%`), embedded BF16 vision (`--vision dynamic`), `45/45` NIAH to `134K`, `85.98%` HumanEval+, `92.5%` JSON/Tools, `8,190 tok/s` cold prefill |
+| [**Qwen4-35B-A3B-Aether**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) | `.aether` (Mixed `NVFP4 + MXFP8`, `~4.2 bpw`) | `32.81 GiB` (`17.93 GiB` exp.) | **1x 32 GB (`RTX 5090`) or 2x 16 GB Peer** | **`90.40%` MATH-500**, `0.0429` OOD KLD (`-6.9%`), embedded BF16 vision (`--vision dynamic`), `45/45` NIAH to `134K`, `85.98%` HumanEval+, `92.5%` JSON/Tools, `8,190 tok/s` cold prefill |
 | [**Inkling-2-Mini-Hadrian-Aether**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Aether) | `.aether` (`NVFP4` & `Compact` cuts) | `16.47 GiB` / `15.04 GiB` | **1x 16 GB-24 GB Blackwell** | **`95.12%` HumanEval** (`0.01194` KLD) on `NVFP4`; **`94.51%` HumanEval** (`100%` VRAM on 16 GB) on `Compact`; vision projector + `dflash2` drafter included |
-| [**Qwen4-35B-A3B-Hadrian-Compact-IQ4**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF) | `.gguf` (`IQ4_XS` / `IQ4_NL`) | `29.91 GiB` | **Any GPU / Apple Silicon / CPU** (`llama.cpp`, Ollama, LM Studio) | **`69.70%` GPQA**, `91.46%` HumanEval, `80.80%` MATH-500, `7.5149` WikiText-2 PPL, full 20B Engram table and `1M` context intact |
+| [**Qwen4-35B-A3B-Hadrian-Compact-IQ4**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF) | `.gguf` (`IQ4_XS` / `IQ4_NL`) | `29.91 GiB` | **Any GPU / Apple Silicon / CPU** (`llama.cpp`, Ollama, LM Studio) | **`69.70%` GPQA**, `91.46%` HumanEval, `89.40%` MATH-500, `7.5149` WikiText-2 PPL, full 20B Engram table and `1M` context intact |
 
 ---
 
 ## Which Release Should I Pick?
 
 - **Single 16 GB Blackwell GPU (RTX 5060 Ti / 5070 Ti / 5080):** Start with [**`Qwen4-35B-A3B-Single-GPU-Aether`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether) for zero expert spill (`0.0 GiB` RAM spill), embedded BF16 vision (`--vision dynamic`), zero-doorbell CUDA graphs, `--spec 12`, and `134K`-verified context on one card, or [**`Inkling-2-Mini-Hadrian-Aether` (`Compact`)**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Aether) for a lighter `15.04 GiB` multimodal coding pack.
-- **Single 32 GB Blackwell GPU (RTX 5090) or Dual 16 GB Peer:** Pick [**`Qwen4-35B-A3B-Aether`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) for full 4-bit precision, the lowest BF16 KL divergence (`0.0429` OOD), and top MATH-500 / multilingual fidelity.
+- **Single 32 GB Blackwell GPU (RTX 5090) or Dual 16 GB Peer:** Pick [**`Qwen4-35B-A3B-Aether`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) for full 4-bit precision, the lowest BF16 KL divergence (`0.0429` OOD), and multilingual fidelity.
 - **RTX 40-series or older, AMD, Apple Silicon, Ollama, or LM Studio:** Pick [**`Qwen4-35B-A3B-Hadrian-Compact-IQ4`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF) (universal `.gguf`).
 
 ---
