@@ -1,64 +1,62 @@
 <p align="center">
-  <img src="assets/hadrian-labs-banner.png" alt="Hadrian Labs" width="100%">
+  <a href="https://hadrianlabs.ai"><img src="assets/hadrian-labs-banner-slim.png" alt="Hadrian Labs" width="100%"></a>
 </p>
 
-# Hadrian Labs: Published Models
+<p align="center">
+  <a href="https://github.com/hadrian-labs"><b>Hadrian Labs</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hadrian-labs/aether"><b>Aether engine</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hadrian-labs/evals"><b>Evals</b></a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/HadrianLabs"><b>Hugging Face</b></a>
+</p>
 
-We are [Hadrian Labs](https://github.com/hadrian-labs), an independent AI lab in New Zealand. This repository is the central catalog for our public quantized model releases on [Hugging Face](https://huggingface.co/HadrianLabs), covering both our **Blackwell-native (`.aether`)** packs for [Hadrian Aether](https://github.com/hadrian-labs/aether) and our **universal (`.gguf`)** builds for `llama.cpp`, Ollama, and LM Studio.
+# Our models
 
-Every release ships with reproducible benchmark ledgers run via [`hadrian-labs/evals`](https://github.com/hadrian-labs/evals) (`temperature=0`, `seed=42`, exact 95% Wilson CIs, and paired McNemar significance tests), SHA-256 verification hashes, and tuned launch commands verified on consumer hardware.
+**All our models, sorted by the hardware you have.** We ran the tests below ourselves. Each model's card gives the details, the settings and the limits.
 
----
+## For RTX 50-series cards
 
-## Model Catalog
+These files run in [Aether](https://github.com/hadrian-labs/aether), our engine for RTX 50-series and RTX PRO Blackwell cards.
 
-| Model Release | Format & Precision | Size | Best Hardware | Headline Verified Results |
-| :--- | :--- | ---: | :--- | :--- |
-| [**Qwen4-35B-A3B-Single-GPU-Aether**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether) *(New)* | `.aether` (`STQ-PAIR1 v8` Trellis, `3.102 bpw`) | **`27.38 GiB`** (`11.78 GiB` exp.) | **1x 16 GB Blackwell** *(RTX 5060 Ti / 5070 Ti / 5080)* | **`100%` VRAM (`0.0 GiB` spill)**, embedded BF16 vision (`--vision dynamic`), `--spec 12`, `187-291 tok/s` (`434` HumanEval), **`83.4%` strict IFEval** & **`83.1%` MMLU-Pro** (`thinking=on`), **`45/45` NIAH to `134K`** |
-| [**Qwen4-35B-A3B-Aether**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) | `.aether` (Mixed `NVFP4 + MXFP8`, `~4.2 bpw`) | `32.81 GiB` (`17.93 GiB` exp.) | **1x 32 GB (`RTX 5090`) or 2x 16 GB Peer** | **`90.40%` MATH-500**, `0.0429` OOD KLD (`-6.9%`), embedded BF16 vision (`--vision dynamic`), `45/45` NIAH to `134K`, `85.98%` HumanEval+, `92.5%` JSON/Tools, `8,190 tok/s` cold prefill |
-| [**Inkling-2-Mini-Hadrian-Aether**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Aether) | `.aether` (`NVFP4` & `Compact` cuts) | `16.47 GiB` / `15.04 GiB` | **1x 16 GB-24 GB Blackwell** | **`95.12%` HumanEval** (`0.01194` KLD) on `NVFP4`; **`94.51%` HumanEval** (`100%` VRAM on 16 GB) on `Compact`; vision projector + `dflash2` drafter included |
-| [**Qwen4-35B-A3B-Hadrian-Compact-IQ4**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF) | `.gguf` (`IQ4_XS` / `IQ4_NL`) | `29.91 GiB` | **Any GPU / Apple Silicon / CPU** (`llama.cpp`, Ollama, LM Studio) | **`69.70%` GPQA**, `91.46%` HumanEval, `89.40%` MATH-500, `7.5149` WikiText-2 PPL, full 20B Engram table and `1M` context intact |
+| Model | Size | You need | What we measured |
+| :--- | ---: | :--- | :--- |
+| [**NemoChonk Nano 95B**](https://huggingface.co/HadrianLabs/NemoChonk-Nano-95B-A7B-Aether)<br>Text and pictures | 47.1&nbsp;GB | One 16 GB card and about 47 GB of free memory | 89.5% of 1,979 questions right, the same number as Mistral's original. 132 tokens a second on one RTX 5060 Ti. |
+| [**Qwen4 35B, Single-GPU**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether)<br>Text and pictures | 29.4&nbsp;GB | One 16 GB card and 32 GB of memory | 85.7% of 862 questions right. 129 to 291 tokens a second on one RTX 5060 Ti. |
+| [**Qwen4 35B, 4-bit**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether)<br>Text and pictures | 35.2&nbsp;GB | One 32 GB card or two 16 GB cards, and 32 GB of memory | 85.7% of the same 862 questions right, and closer to the original word by word. 102 to 212 tokens a second on two RTX 5060 Ti. |
+| [**Muse Glimmer 1.5 30B**](https://huggingface.co/HadrianLabs/Muse-Glimmer-1.5-30B-Aether)<br>Text, and pictures with the larger file | 15.9 or 17.6&nbsp;GB | One 16 GB card | 88.2% of 2,683 questions right; the 8-bit version got 88.6%. 43 to 128 tokens a second on one RTX 5060 Ti. |
+| [**Inkling 2 Mini**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Aether)<br>Text and pictures | 16.2 or 17.7&nbsp;GB | One 16 GB card for the smaller file, 24 GB for the larger | HumanEval (coding): 94.5% for the smaller file, 95.1% for the larger. |
 
----
+## For any other card, a Mac or a processor
 
-## Which Release Should I Pick?
+These GGUF files are for llama.cpp and apps built on it, such as Ollama and LM Studio. Use a recent version: older ones may not know these models. We tested the files on RTX 5060 Ti cards only.
 
-- **Single 16 GB Blackwell GPU (RTX 5060 Ti / 5070 Ti / 5080):** Start with [**`Qwen4-35B-A3B-Single-GPU-Aether`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether) for zero expert spill (`0.0 GiB` RAM spill), embedded BF16 vision (`--vision dynamic`), zero-doorbell CUDA graphs, `--spec 12`, and `134K`-verified context on one card, or [**`Inkling-2-Mini-Hadrian-Aether` (`Compact`)**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Aether) for a lighter `15.04 GiB` multimodal coding pack.
-- **Single 32 GB Blackwell GPU (RTX 5090) or Dual 16 GB Peer:** Pick [**`Qwen4-35B-A3B-Aether`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Aether) for full 4-bit precision, the lowest BF16 KL divergence (`0.0429` OOD), and multilingual fidelity.
-- **RTX 40-series or older, AMD, Apple Silicon, Ollama, or LM Studio:** Pick [**`Qwen4-35B-A3B-Hadrian-Compact-IQ4`**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF) (universal `.gguf`).
+| Model | Size | What we measured |
+| :--- | ---: | :--- |
+| [**Muse Glimmer 1.5 30B**](https://huggingface.co/HadrianLabs/Muse-Glimmer-1.5-30B-Hadrian-GGUF)<br>Text, and pictures with an extra 2.1&nbsp;GB file | 11.8 or 13.5&nbsp;GB | 88.2% and 88.5% of 2,683 questions right; the 8-bit version got 88.6%. |
+| [**Inkling 2 Mini**](https://huggingface.co/HadrianLabs/Inkling-2-Mini-Hadrian-Compact-GGUF)<br>Text | 13.7&nbsp;GB | Updated on 16 December 2026. The figures on its card are still those of the first version. |
+| [**Qwen4 35B**](https://huggingface.co/HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF)<br>Text | 32.1&nbsp;GB | 85.3% of 862 questions right. |
 
----
+The 862 questions cover science, coding and maths, with thinking off. The 2,683 also cover general knowledge, following instructions and using tools, with low thinking; NemoChonk's 1,979 are the same without coding. Scores from different sets cannot be compared with each other.
 
-## Quick Download
+## Download
 
-All `.aether` packs run directly on stock [**`hadrian-labs/aether`**](https://github.com/hadrian-labs/aether) (`v1.0.2+` recommended for the Web Console Model Library and prebuilt CUDA 13.3 releases; `sm_120` / `sm_121`):
+The `hf` command comes from `pip install huggingface_hub`. You can also download from the **Files** tab on each model's page.
 
 ```bash
-# Qwen4-35B-A3B Single-GPU (27.38 GiB, 100% VRAM on 1x 16 GB Blackwell + BF16 vision)
-hf download HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether \
-  Qwen4-35B-A3B-Single-GPU.aether --local-dir .
+# RTX 50-series, in Aether
+hf download HadrianLabs/NemoChonk-Nano-95B-A7B-Aether NemoChonk-Nano-95B-A7B.aether --local-dir .
+hf download HadrianLabs/Qwen4-35B-A3B-Single-GPU-Aether Qwen4-35B-A3B-Single-GPU.aether --local-dir .
+hf download HadrianLabs/Qwen4-35B-A3B-Aether Qwen4-35B-A3B.aether --local-dir .
+hf download HadrianLabs/Muse-Glimmer-1.5-30B-Aether Muse-Glimmer-1.5-30B.aether --local-dir .
+hf download HadrianLabs/Muse-Glimmer-1.5-30B-Aether Muse-Glimmer-1.5-30B-Vision.aether --local-dir .
+hf download HadrianLabs/Inkling-2-Mini-Hadrian-Aether Hadrian-Inkling-2-Mini-Compact.aether --local-dir .
+hf download HadrianLabs/Inkling-2-Mini-Hadrian-Aether Hadrian-Inkling-2-Mini-NVFP4.aether --local-dir .
 
-# Qwen4-35B-A3B Full 4-Bit (32.81 GiB, 1x 32 GB or 2x 16 GB Peer + BF16 vision)
-hf download HadrianLabs/Qwen4-35B-A3B-Aether \
-  Qwen4-35B-A3B.aether --local-dir .
-
-# Inkling-2-Mini Aether (pick one: Compact 15.04 GiB for 16 GB, or NVFP4 16.47 GiB for 24 GB+)
-hf download HadrianLabs/Inkling-2-Mini-Hadrian-Aether \
-  Hadrian-Inkling-2-Mini-Compact.aether --local-dir .
-# hf download HadrianLabs/Inkling-2-Mini-Hadrian-Aether \
-#   Hadrian-Inkling-2-Mini-NVFP4.aether --local-dir .
-
-# Qwen4-35B-A3B Compact-IQ4 Universal GGUF (29.91 GiB, llama.cpp / Ollama / LM Studio)
-hf download HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF \
-  Hadrian-Qwen4-35B-A3B-Compact-IQ4_XS.gguf --local-dir .
+# Everything else, as GGUF
+hf download HadrianLabs/Muse-Glimmer-1.5-30B-Hadrian-GGUF Hadrian-Muse-Glimmer-1.5-30B-Compact-IQ3_S.gguf --local-dir .
+hf download HadrianLabs/Muse-Glimmer-1.5-30B-Hadrian-GGUF Hadrian-Muse-Glimmer-1.5-30B-IQ4_XS.gguf --local-dir .
+hf download HadrianLabs/Muse-Glimmer-1.5-30B-Hadrian-GGUF mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf --local-dir .
+hf download HadrianLabs/Inkling-2-Mini-Hadrian-Compact-GGUF Hadrian-Inkling-2-Mini-Compact-IQ3_M.gguf --local-dir .
+hf download HadrianLabs/Qwen4-35B-A3B-Hadrian-Compact-IQ4-GGUF Hadrian-Qwen4-35B-A3B-Compact-IQ4_XS.gguf --local-dir .
 ```
 
-See each model's Hugging Face card for full benchmark ledgers (`eval_results.json`), Reliability Cards (where included), SHA-256 checksums, and verified launch commands.
-
----
-
-## Related Repositories
-
-- [**`hadrian-labs/aether`**](https://github.com/hadrian-labs/aether): Open-source Blackwell-native (`sm_120` / `sm_121`) MoE inference engine.
-- [**`hadrian-labs/evals`**](https://github.com/hadrian-labs/evals): Engine-agnostic OpenAI-compatible evaluation and speed harness (`v2.1`).
-- [**Hugging Face - HadrianLabs**](https://huggingface.co/HadrianLabs): Full public model weights and release artifacts.
+Each model keeps the licence of the model it was made from; see its card.
