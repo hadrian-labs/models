@@ -40,7 +40,7 @@ The 862 questions cover science, coding and maths, with thinking off. The 2,683 
 
 ## Download
 
-For RTX 50-series cards, the easiest way is [Aether](https://github.com/hadrian-labs/aether) `v1.2.0` or later: type `aether start`, and it downloads the model you choose and starts it.
+For RTX 50-series cards, the easiest way is [Aether](https://github.com/hadrian-labs/aether) `v1.2.1` or later: type `aether start`, and it downloads the model you choose and starts it.
 
 To download a file yourself:
 
